@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Player UI</title>
+
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+}
+
+/* Player Card */
+.player {
+    width: 320px;
+    background: #111;
+    color: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* Album Art */
+.album {
+    width: 100%;
+    height: 260px;
+    border-radius: 15px;
+    background: url("https://images.unsplash.com/photo-1511379938547-c1f69419868d")
+                center/cover no-repeat;
+    margin-bottom: 15px;
+    transition: transform 0.5s ease;
+}
+
+.player:hover .album {
+    transform: scale(1.05);
+}
+
+/* Song Info */
+.song-info {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.song-info h3 {
+    font-size: 18px;
+}
+
+.song-info p {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    animation: move 6s infinite linear;
+}
+
+@keyframes move {
+    0% { width: 0; }
+    100% { width: 100%; }
+}
+
+/* Time */
+.time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 5px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.controls button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.controls button:hover {
+    transform: scale(1.2);
+    color: #ff4d6d;
+}
+
+.play {
+    background: #ff4d6d;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(255,77,109,0.7);
+}
+
+.play:hover {
+    background: #ff6f91;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+    <div class="album"></div>
+
+    <div class="song-info">
+        <h3>Blinding Lights</h3>
+        <p>The Weeknd</p>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <div class="time">
+            <span>1:24</span>
+            <span>3:20</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button>⏮</button>
+        <button class="play">▶</button>
+        <button>⏭</button>
+    </div>
+</div>
+
+</body>
+</html>
